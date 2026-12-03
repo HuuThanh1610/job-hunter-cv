@@ -45,3 +45,17 @@ plugin_manager install_bundle with local path to this package
 ```
 
 After `render_cv`, use DSH `present` on the returned path if you want a download card.
+
+## Install from GitHub
+
+```bash
+git clone https://github.com/HuuThanh1610/job-hunter-cv.git
+```
+
+In DeepSeek Harness Plugin Manager, install the local folder (or linked checkout) as a bundle, then start a new session whose workspace will contain `job-hunter/`.
+
+Configure `pythonBin` if needed so `render_cv` can find `python-docx`.
+
+Smoke:
+1. Create `job-hunter/master-cv.json` and `job-hunter/jobs/demo/jd.json`
+2. Ask the agent to load `jh-tailor-cv` or call `tailor_cv` → `diff_cv` → `validate_cv` → `render_cv`
