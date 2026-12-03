@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scopeConfirmed": true,
+  "criteria": [
+    {
+      "id": "work-outcome",
+      "required": true,
+      "status": "passed",
+      "evidence": "9/9 node:test cases passed for tailor/validate/diff/cover/render/path-guard on 2026-12-03"
+    },
+    {
+      "id": "runtime-integration",
+      "required": true,
+      "status": "unverified",
+      "evidence": "Not installed into a DSH profile yet; awaiting delivery approval"
+    },
+    {
+      "id": "tools-registered-source",
+      "required": true,
+      "status": "passed",
+      "evidence": "index.js registers tailor_cv, validate_cv, render_cv, generate_cover_letter, diff_cv and skill jh-tailor-cv"
+    }
+  ]
+}

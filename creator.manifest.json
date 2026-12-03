@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "job-hunter-cv",
+  "kind": "plugin",
+  "templateKind": "host",
+  "template": {
+    "source": "@local/dsh-harness-creator",
+    "version": "0.2.0"
+  },
+  "files": [
+    {
+      "path": "CONTRACT.md",
+      "sha256": "46a62ef0ca1d7213569915f0c0f166a8960147401ca0c7fb6837738083a8cea5"
+    },
+    {
+      "path": "README.md",
+      "sha256": "37eae5fb6b417101f72bfd9b131fc2b51f51d70d4e07c2f422282de0370972eb"
+    },
+    {
+      "path": "acceptance.json",
+      "sha256": "aa133e52b5f03a14bb11b213dc1754a492b310117a2e83305e268a2adab17aa9"
+    },
+    {
+      "path": "cordis.patch.yml",
+      "sha256": "e29e976fc15aacd891482396854ed5342db864c57d9f0805a3021e3fbad019b6"
+    },
+    {
+      "path": "docs/DETAIL.md",
+      "sha256": "8a644414b485ec494f0e2d6411d88c2eb62da6be8179e2a12feb778a1e063b2b"
+    },
+    {
+      "path": "docs/evidence.md",
+      "sha256": "d8b5154c0785d5c4d80372a6a2314d5d278663be9fccf4cc940dabd6e93c3633"
+    },
+    {
+      "path": "docs/permissions.md",
+      "sha256": "4cc1bd849093d68dbc49eac1261cf576bef33e9c15b71658374731f94bdbe395"
+    },
+    {
+      "path": "icon.svg",
+      "sha256": "452687991db469de09159aababf94df73ecd611498ec79df35bdbe4d17361357"
+    },
+    {
+      "path": "index.js",
+      "sha256": "e7e418c6f02eb68b0bdb51e75d641a9eac85b384744c0a9c1aa1069a748e7767"
+    },
+    {
+      "path": "locale/en.json",
+      "sha256": "224af62fc64dd36e38215b61a4ef347fbd4ba8cb2490f432cbc9d5c135913847"
+    },
+    {
+      "path": "locale/vi.json",
+      "sha256": "e269bc7335712c7edcf07f3b21c5901dc9f7260ac76e531465e3ebd506ed4797"
+    },
+    {
+      "path": "package.json",
+      "sha256": "83888091226c2c0f7f28bb7db597935964c635c1cc6889b5257f23a3cd375616"
+    },
+    {
+      "path": "skills/jh-tailor-cv/SKILL.md",
+      "sha256": "12936ff22f92abecb2130c17f245a6f8d8c23f0268438ae76fda4b907b69389a"
+    },
+    {
+      "path": "src/cover-letter.js",
+      "sha256": "24bd0156dedc46b9c5105bb572915d747021a245fcf2db47dc16d6efd508a632"
+    },
+    {
+      "path": "src/diff.js",
+      "sha256": "42575729bceae01f069266f6c12ece18d6918eafed20dd1687f41a9d6201f4ca"
+    },
+    {
+      "path": "src/errors.js",
+      "sha256": "42336171f6ad06c3210972140be2318be4b6ac1dc14b8074a2dfcdd839a97642"
+    },
+    {
+      "path": "src/keywords.js",
+      "sha256": "1df86b15e57843311a0622886dfc549b692815f6e301ffcb921e9b5f377c3492"
+    },
+    {
+      "path": "src/render-docx.js",
+      "sha256": "e7d8d0bf68ecaf2902e3b5da99493e016b62e323ebbef3b2f35c9fd37377119d"
+    },
+    {
+      "path": "src/schemas.js",
+      "sha256": "b0fe5cf6d29184c0d4f5ae6ef975595ff44e71a5b4b01ed60ce7dd4de2137938"
+    },
+    {
+      "path": "src/skills.js",
+      "sha256": "843e1222a54c0eb0fb358f469698cadfa3a4116a1aa1cfe99eb46454e034f9df"
+    },
+    {
+      "path": "src/store.js",
+      "sha256": "25a4ba3b3e9434ef4324114110bfc418941211354f1f16967c794921c5a48668"
+    },
+    {
+      "path": "src/tailor.js",
+      "sha256": "fa3944a4346029672d772aef60e5d8db7bf953fbfa18b77596f68b68d3e9a9d8"
+    },
+    {
+      "path": "src/tools.js",
+      "sha256": "1373a463514fe102987907fd47278c36d126ea32641ed2b698970d4a9a484b27"
+    },
+    {
+      "path": "src/validate.js",
+      "sha256": "c07587d9e161c630df4901fdbb0b4415bf8a509ec9efdbfff8cb6ab46113d04d"
+    },
+    {
+      "path": "tests/cv.test.mjs",
+      "sha256": "37c62f6409a4e2c014a8cf2f49136d52bae9e948401ae2c7481a6502d8203c45"
+    }
+  ],
+  "dependencies": [],
+  "installation": null
+}

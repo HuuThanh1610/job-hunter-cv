@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Job Hunter CV">
+  <rect width="128" height="128" rx="24" fill="#0F766E"/>
+  <rect x="28" y="24" width="72" height="80" rx="8" fill="#ECFDF5"/>
+  <path d="M40 44h48M40 58h48M40 72h32" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="92" cy="92" r="18" fill="#F59E0B"/>
+  <path d="M84 92l5 5 11-12" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

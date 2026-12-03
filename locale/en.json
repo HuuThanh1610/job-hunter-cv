@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Job Hunter CV",
+    "description": "Tailor, validate, diff, and render a job-specific CV (DOCX) from a master CV JSON without inventing facts.",
+    "detail": "docs/DETAIL.md"
+  }
+}

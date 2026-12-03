@@ -1,0 +1,38 @@
+{
+  "name": "@local/job-hunter-cv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Job Hunter plugin §5: tailor, validate, diff, render CV and cover letter from master CV + JD",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "skills",
+    "locale",
+    "docs",
+    "tests",
+    "templates",
+    "cordis.patch.yml",
+    "README.md",
+    "CONTRACT.md",
+    "acceptance.json",
+    "icon.svg",
+    "creator.manifest.json"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

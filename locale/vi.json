@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Job Hunter CV",
+    "description": "Tạo, kiểm tra, diff và render CV theo JD (DOCX) từ master CV JSON; không bịa kinh nghiệm.",
+    "detail": "docs/DETAIL.md"
+  }
+}

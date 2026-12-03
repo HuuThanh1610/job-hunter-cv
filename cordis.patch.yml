@@ -1,0 +1,6 @@
+- insert:
+    - id: job-hunter-cv
+      name: '@local/job-hunter-cv'
+      config:
+        workspaceRoot: null
+        pythonBin: python3
