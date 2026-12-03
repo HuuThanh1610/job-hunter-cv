@@ -54,11 +54,38 @@ async function loadMaster(store, masterCvPath) {
 }
 
 /**
+ * Resolve the session workspace for one tool call.
+ * Prefer explicit config.workspaceRoot, then DSH workingDirectory service, then process.cwd().
+ * @param {{workspaceRoot?: string|null}} config
+ * @param {any} exec
+ */
+function resolveWorkspaceRoot(config, exec) {
+  if (config.workspaceRoot) return path.resolve(config.workspaceRoot)
+  try {
+    const agent = exec?.agent
+    const wd = agent?.ctx?.workingDirectory
+    if (wd && typeof wd.get === 'function' && agent.session) {
+      return path.resolve(wd.get(agent.session))
+    }
+  } catch {
+    // fall through
+  }
+  return process.cwd()
+}
+
+/**
+ * @param {{workspaceRoot?: string|null, pythonBin?: string}} config
+ * @param {any} exec
+ */
+function storeFor(config, exec) {
+  return createStore({ workspaceRoot: resolveWorkspaceRoot(config, exec) })
+}
+
+/**
  * Build the five Job Hunter §5 tools.
  * @param {{workspaceRoot?: string|null, pythonBin?: string}} config
  */
 export function createTools(config = {}) {
-  const store = createStore(config)
   const pythonBin = config.pythonBin
 
   /** @type {any[]} */
@@ -94,6 +121,7 @@ export function createTools(config = {}) {
     },
     async execute(args, exec) {
       exec.signal.throwIfAborted()
+      const store = storeFor(config, exec)
       const jobId = assertJobId(args.jobId)
       const { master } = await loadMaster(store, args.masterCvPath)
       const jd = await loadJd(store, jobId, args.jdPath)
@@ -151,6 +179,7 @@ export function createTools(config = {}) {
     },
     async execute(args, exec) {
       exec.signal.throwIfAborted()
+      const store = storeFor(config, exec)
       const jobId = assertJobId(args.jobId)
       const { master } = await loadMaster(store, args.masterCvPath)
       const tRel = args.tailoredPath || `jobs/${jobId}/cv/tailored.json`
@@ -199,6 +228,7 @@ export function createTools(config = {}) {
     },
     async execute(args, exec) {
       exec.signal.throwIfAborted()
+      const store = storeFor(config, exec)
       const jobId = assertJobId(args.jobId)
       const force = args.force === true
       const validation = await store.readJson(`jobs/${jobId}/cv/validation.json`, null)
@@ -246,6 +276,7 @@ export function createTools(config = {}) {
     },
     async execute(args, exec) {
       exec.signal.throwIfAborted()
+      const store = storeFor(config, exec)
       const jobId = assertJobId(args.jobId)
       const { master } = await loadMaster(store, args.masterCvPath)
       const jd = await loadJd(store, jobId, args.jdPath)
@@ -292,6 +323,7 @@ export function createTools(config = {}) {
     },
     async execute(args, exec) {
       exec.signal.throwIfAborted()
+      const store = storeFor(config, exec)
       const jobId = assertJobId(args.jobId)
       const { master } = await loadMaster(store, args.masterCvPath)
       const tRel = args.tailoredPath || `jobs/${jobId}/cv/tailored.json`
@@ -301,5 +333,5 @@ export function createTools(config = {}) {
     },
   })
 
-  return { store, tools }
+  return { tools }
 }

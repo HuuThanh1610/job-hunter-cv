@@ -3,9 +3,13 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { PluginError, Codes } from './errors.js'
 
-/** All Job Hunter CV data lives in <workspaceRoot>/job-hunter/. */
+/**
+ * All Job Hunter CV data lives in <workspaceRoot>/job-hunter/.
+ * @param {{workspaceRoot?: string|null}} [config]
+ */
 export function createStore(config = {}) {
-  const root = path.resolve(config.workspaceRoot ?? process.cwd(), 'job-hunter')
+  const base = config.workspaceRoot || process.cwd()
+  const root = path.resolve(base, 'job-hunter')
 
   /** @param {string} rel */
   const abs = (rel) => {

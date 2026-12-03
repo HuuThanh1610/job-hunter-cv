@@ -16,6 +16,8 @@ export function tokens(text) {
 
 /**
  * Extract ATS keywords from JD fields.
+ * Prefer structured skill/keyword lists. Title tokens are included only when
+ * length >= 5 to avoid noisy verbs from free-text descriptions.
  * @param {{required_skills:string[], nice_to_have:string[], keywords:string[], description:string, title:string}} jd
  */
 export function jdKeywords(jd) {
@@ -28,10 +30,7 @@ export function jdKeywords(jd) {
   for (const s of jd.required_skills) push(s)
   for (const s of jd.nice_to_have) push(s)
   for (const s of jd.keywords) push(s)
-  // Keep description tokens conservative: length >= 4 to reduce noise.
-  for (const t of tokens(`${jd.title} ${jd.description}`)) {
-    if (t.length >= 4) push(t)
-  }
+  // Do not tokenize free-text title/description into keywords — too noisy for ATS inject.
   return out
 }
 

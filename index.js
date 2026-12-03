@@ -4,6 +4,7 @@ import { createTools } from './src/tools.js'
 import { loadSkills } from './src/skills.js'
 
 export const name = 'job-hunter-cv'
+// workingDirectory is optional at inject-time; tools resolve it from exec.agent.ctx when present.
 export const inject = ['tools', 'skills']
 
 /**
